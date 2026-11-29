@@ -1,0 +1,12 @@
+{
+  "name": "tnp-mcq-arena",
+  "version": "1.0.0",
+  "description": "TNP Screening & Technical Placement MCQ Arena — 1,650 verified questions across 11 core CS topics with true option shuffling and step-by-step explanations.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build-bank": "node scripts/build-bank.mjs",
+    "validate": "node scripts/validate-bank.mjs",
+    "test": "node scripts/test-engine.mjs"
+  }
+}

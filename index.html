@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TNP MCQ Arena — 1,650 Java &amp; SQL Technical Screening Questions</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="btnBrandHome" class="brand" type="button">
+          <div class="brand-mark">TNP</div>
+          <div>
+            <div class="brand-title">TNP Screening MCQ Arena</div>
+            <div class="brand-sub" id="brandSub">Loading question bank...</div>
+          </div>
+        </button>
+
+        <nav class="topbar-nav">
+          <span class="stat-pill" id="headerSolvedPill">Solved: <strong>0</strong></span>
+          <span class="stat-pill" id="headerAccPill">Accuracy: <strong>0%</strong></span>
+          <button id="btnNavHome" class="btn btn-sm" type="button">Dashboard</button>
+          <button id="btnNavMock35" class="btn btn-sm btn-primary" type="button">
+            35-Q TNP Mock
+          </button>
+          <button id="btnNavWrong" class="btn btn-sm" type="button">
+            Wrong (<span id="wrongCountBadge">0</span>)
+          </button>
+          <button id="btnNavBookmarks" class="btn btn-sm" type="button">
+            Saved (<span id="bookmarkCountBadge">0</span>)
+          </button>
+          <button id="btnThemeToggle" class="btn btn-sm btn-ghost" type="button" title="Toggle light/dark theme">
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboardView">
+        <div class="hero">
+          <div>
+            <div class="hero-badge">Java Core Technical Placement &amp; Screening Prep</div>
+            <h1>11 Core Topics · 150 Questions Each · Java Core Language</h1>
+            <p>
+              Practice TNP-level output tracing, JVM memory traps, dry runs, algorithmic complexity, SQL queries,
+              and coding problem logic styled across TCS NQT, Infosys, Capgemini, Wipro, Accenture,
+              AMCAT, CoCubes, eLitmus, LeetCode, and classic CS textbooks. Questions feature an interactive vertical
+              scrolling feed with immediate solution reveal, deep step-by-step explanations, and key takeaways.
+            </p>
+            <div class="hero-actions">
+              <button id="btnStartMock35Instant" class="btn btn-primary" type="button">
+                Start 35-Q Screening (Instant Reveal)
+              </button>
+              <button id="btnStartMock35Exam" class="btn" type="button">
+                Start 35-Q Timed Exam (35 Min)
+              </button>
+              <button id="btnStartAllMixed" class="btn" type="button">
+                Endless Mixed Marathon
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-val" id="metricTotalQs">0</div>
+              <div class="metric-lbl">Verified Screening MCQs</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="metricSolvedQs">0</div>
+              <div class="metric-lbl">Attempted Questions</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="metricAccuracy">0%</div>
+              <div class="metric-lbl">Overall Accuracy</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="metricMocksCount">0</div>
+              <div class="metric-lbl">35-Q Mocks Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Filter & Drill Builder -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Custom Practice Builder &amp; Bank Search</h2>
+            <span class="chip" id="filterMatchCount">0 matching questions</span>
+          </div>
+          <div class="filter-grid">
+            <div class="field">
+              <label for="filterTopic">Topic</label>
+              <select id="filterTopic">
+                <option value="all">All 11 Topics</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterDifficulty">Difficulty</label>
+              <select id="filterDifficulty">
+                <option value="all">All Levels</option>
+                <option value="Easy">Easy (Foundation)</option>
+                <option value="Medium">Medium (Screening)</option>
+                <option value="Hard">Hard (Top-Tier / Edge)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterLanguage">Language</label>
+              <select id="filterLanguage">
+                <option value="all">All (Java &amp; SQL)</option>
+                <option value="Java">Java (Core Language)</option>
+                <option value="SQL">SQL (Database Screening)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterType">Question Type</label>
+              <select id="filterType">
+                <option value="all">All Types</option>
+                <option value="Output Tracing">Output Tracing</option>
+                <option value="Bug & Error">Bug &amp; Error</option>
+                <option value="Conceptual Trap">Conceptual Trap</option>
+                <option value="Dry Run">Dry Run</option>
+                <option value="Complexity">Complexity</option>
+                <option value="Memory & Semantics">Memory &amp; Semantics</option>
+                <option value="SQL Query">SQL Query</option>
+                <option value="Algorithm Design">Algorithm Design</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterPattern">Platform / Book Style</label>
+              <input
+                id="filterPattern"
+                type="text"
+                placeholder="e.g. TCS, Capgemini, K&R, CLRS, GATE..."
+              />
+            </div>
+            <div class="field">
+              <label for="filterSearch">Keyword Search</label>
+              <input
+                id="filterSearch"
+                type="text"
+                placeholder="e.g. pointer, HAVING, recursion..."
+              />
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <div class="toggles-row">
+              <label class="toggle-label">
+                <input id="optShuffleQuestions" type="checkbox" checked />
+                Shuffle Question Order
+              </label>
+              <label class="toggle-label">
+                <input id="optShuffleOptions" type="checkbox" checked />
+                Shuffle MCQ Options (Fisher-Yates)
+              </label>
+              <label class="toggle-label">
+                <input id="optInstantReveal" type="checkbox" checked />
+                Instant Reveal &amp; Explain on Click
+              </label>
+              <label class="toggle-label">
+                <input id="optUnattemptedOnly" type="checkbox" />
+                Unattempted Only
+              </label>
+            </div>
+
+            <div class="hero-actions">
+              <button id="btnResetFilters" class="btn btn-sm" type="button">Reset Filters</button>
+              <button id="btnLaunchFiltered" class="btn btn-primary btn-sm" type="button">
+                Launch Filtered Practice
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Topics Grid -->
+        <div class="section-head">
+          <h2>Syllabus Topics (150 Questions Each)</h2>
+          <button id="btnResetProgress" class="btn btn-sm btn-danger-outline" type="button">
+            Reset Saved Progress
+          </button>
+        </div>
+        <div id="topicsGrid" class="topics-grid"></div>
+
+        <!-- Recent Mocks -->
+        <section id="mockHistoryPanel" class="panel hidden" style="margin-top: 1.5rem">
+          <div class="panel-head">
+            <h2 class="panel-title">Recent 35-Question TNP Screening Attempts</h2>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="topic-breakdown-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="mockHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- QUIZ RUNNER VIEW -->
+      <section id="quizView" class="hidden">
+        <div class="quiz-topbar">
+          <div class="quiz-title-wrap">
+            <button id="btnBackDashboard" class="btn btn-sm" type="button">← Dashboard</button>
+            <div>
+              <strong id="quizSessionTitle">Topic Practice</strong>
+              <div class="brand-sub" id="quizSessionMeta">Question 1 of 150</div>
+            </div>
+          </div>
+
+          <div class="topbar-nav">
+            <span class="stat-pill" id="quizScorePill">Score: <strong>0 / 0</strong></span>
+            <span class="stat-pill hidden" id="quizTimerPill">Time: <strong>35:00</strong></span>
+            <button id="btnToggleViewMode" class="btn btn-sm btn-accent-pill" type="button" title="Toggle between vertical scrolling feed and single card view">
+              📜 Vertical Feed
+            </button>
+            <button id="btnReshuffleOpts" class="btn btn-sm" type="button" title="Reshuffle options">
+              Reshuffle
+            </button>
+            <button id="btnBookmarkQ" class="btn btn-sm hidden" type="button">Bookmark</button>
+            <button id="btnFinishSession" class="btn btn-sm btn-primary" type="button">
+              Finish &amp; Review
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-main-col">
+            <!-- Vertical Scrolling Feed (Primary Default) -->
+            <div id="questionsFeed" class="questions-feed"></div>
+
+            <!-- Single Card View (when toggled) -->
+            <div id="singleCardWrapper" class="hidden">
+              <article class="question-card" id="questionCard"></article>
+              <div class="kbd-hint">
+                Shortcuts: <kbd>A</kbd>-<kbd>D</kbd> or <kbd>1</kbd>-<kbd>4</kbd> answer ·
+                <kbd>Enter</kbd> / <kbd>→</kbd> next · <kbd>←</kbd> prev ·
+                <kbd>S</kbd> save bookmark · <kbd>R</kbd> reshuffle options
+              </div>
+            </div>
+          </div>
+
+          <aside class="palette-card sticky-palette">
+            <div class="panel-head" style="margin-bottom: 0.3rem">
+              <strong style="font-size: 0.92rem">Question Navigator</strong>
+              <span class="chip" id="paletteCounter">0 / 0</span>
+            </div>
+            <div class="palette-legend">
+              <span><span class="dot" style="background: var(--green)"></span>Correct</span>
+              <span><span class="dot" style="background: var(--red)"></span>Wrong</span>
+              <span><span class="dot" style="background: var(--primary)"></span>Answered</span>
+              <span><span class="dot" style="background: var(--amber)"></span>Saved</span>
+            </div>
+            <div id="paletteGrid" class="palette-grid"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SUMMARY & FULL EXPLANATION REVIEW VIEW -->
+      <section id="summaryView" class="hidden"></section>
+    </main>
+
+    <!-- Core Scripts & Topic Banks -->
+    <script src="js/topics-meta.js"></script>
+    <script src="js/shuffle.js"></script>
+    <script src="js/highlighter.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/state.js"></script>
+
+    <!-- 11 Topic Question Banks (150 Qs each = 1,650 total) -->
+    <script src="data/01-programming-fundamentals.js"></script>
+    <script src="data/02-data-types.js"></script>
+    <script src="data/03-operators.js"></script>
+    <script src="data/04-loops.js"></script>
+    <script src="data/05-arrays.js"></script>
+    <script src="data/06-strings.js"></script>
+    <script src="data/07-functions.js"></script>
+    <script src="data/08-oops.js"></script>
+    <script src="data/09-basic-data-structures.js"></script>
+    <script src="data/10-sql.js"></script>
+    <script src="data/11-coding-problems.js"></script>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
